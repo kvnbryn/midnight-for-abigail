@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070615" />
+  <title>Midnight — For Abigail</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Crect width='9' height='9' fill='%23070615'/%3E%3Crect x='2' y='1' width='2' height='1' fill='%23ff6b9d'/%3E%3Crect x='5' y='1' width='2' height='1' fill='%23ff6b9d'/%3E%3Crect x='1' y='2' width='7' height='2' fill='%23ff6b9d'/%3E%3Crect x='2' y='4' width='5' height='1' fill='%23ff6b9d'/%3E%3Crect x='3' y='5' width='3' height='1' fill='%23ff6b9d'/%3E%3Crect x='4' y='6' width='1' height='1' fill='%23ff6b9d'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Full-bleed pixel-art canvas (night sky, cityscape, clock tower, fireworks, parapet & rockets) -->
+  <canvas id="scene-canvas" aria-label="Interactive pixel-art midnight sky"></canvas>
+
+  <!-- Corner HUD controls (hidden until experience starts) -->
+  <div id="corner-hud" class="corner-hud is-hidden">
+    <!-- Top-left: Music toggle -->
+    <button
+      id="btn-music"
+      class="pixel-icon-btn corner-top-left"
+      type="button"
+      aria-label="Pause music"
+      aria-pressed="false"
+      title="Music"
+    >
+      <svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="3" y="1" width="5" height="1" fill="currentColor" />
+        <rect x="3" y="2" width="1" height="5" fill="currentColor" />
+        <rect x="7" y="2" width="1" height="4" fill="currentColor" />
+        <rect x="3" y="3" width="5" height="1" fill="currentColor" />
+        <rect x="1" y="6" width="3" height="2" fill="currentColor" />
+        <rect x="5" y="5" width="3" height="2" fill="currentColor" />
+      </svg>
+    </button>
+
+    <!-- Top-right: Envelope (appears in Stage 5 sandbox) + Fireworks SFX toggle -->
+    <div class="corner-top-right">
+      <button
+        id="btn-envelope"
+        class="pixel-icon-btn is-hidden"
+        type="button"
+        aria-label="Read the letter again"
+        title="Read the letter again"
+      >
+        <svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="0" y="2" width="9" height="1" fill="currentColor" />
+          <rect x="0" y="7" width="9" height="1" fill="currentColor" />
+          <rect x="0" y="3" width="1" height="4" fill="currentColor" />
+          <rect x="8" y="3" width="1" height="4" fill="currentColor" />
+          <rect x="1" y="3" width="1" height="1" fill="currentColor" />
+          <rect x="2" y="4" width="1" height="1" fill="currentColor" />
+          <rect x="3" y="5" width="3" height="1" fill="currentColor" />
+          <rect x="6" y="4" width="1" height="1" fill="currentColor" />
+          <rect x="7" y="3" width="1" height="1" fill="currentColor" />
+        </svg>
+      </button>
+
+      <button
+        id="btn-sfx"
+        class="pixel-icon-btn"
+        type="button"
+        aria-label="Turn the fireworks sound off"
+        aria-pressed="false"
+        title="Fireworks sound"
+      >
+        <svg id="icon-sfx-on" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="1" y="3" width="2" height="3" fill="currentColor" />
+          <rect x="3" y="2" width="1" height="5" fill="currentColor" />
+          <rect x="4" y="1" width="1" height="7" fill="currentColor" />
+          <rect x="6" y="3" width="1" height="3" fill="currentColor" />
+          <rect x="7" y="2" width="1" height="1" fill="currentColor" />
+          <rect x="7" y="6" width="1" height="1" fill="currentColor" />
+          <rect x="8" y="3" width="1" height="3" fill="currentColor" />
+        </svg>
+        <svg id="icon-sfx-off" class="is-hidden" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="1" y="3" width="2" height="3" fill="currentColor" />
+          <rect x="3" y="2" width="1" height="5" fill="currentColor" />
+          <rect x="4" y="1" width="1" height="7" fill="currentColor" />
+          <rect x="6" y="3" width="1" height="1" fill="currentColor" />
+          <rect x="8" y="3" width="1" height="1" fill="currentColor" />
+          <rect x="7" y="4" width="1" height="1" fill="currentColor" />
+          <rect x="6" y="5" width="1" height="1" fill="currentColor" />
+          <rect x="8" y="5" width="1" height="1" fill="currentColor" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Stage 0: Fullscreen recommendation modal -->
+  <div id="modal-fullscreen" class="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="fs-heading">
+    <div class="pixel-dialog fs-dialog">
+      <p id="fs-eyebrow" class="dialog-eyebrow">RECOMMENDED</p>
+      <h2 id="fs-heading" class="dialog-heading-gold">OPEN IT FULL SCREEN</h2>
+      <p id="fs-body" class="dialog-body">
+        This one is meant to fill the screen. You can leave full screen at any time.
+      </p>
+      <button id="btn-fullscreen" class="pixel-btn-gold" type="button">
+        <svg class="btn-icon" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="0" y="0" width="3" height="1" fill="currentColor" />
+          <rect x="0" y="1" width="1" height="2" fill="currentColor" />
+          <rect x="6" y="0" width="3" height="1" fill="currentColor" />
+          <rect x="8" y="1" width="1" height="2" fill="currentColor" />
+          <rect x="0" y="6" width="1" height="2" fill="currentColor" />
+          <rect x="0" y="8" width="3" height="1" fill="currentColor" />
+          <rect x="8" y="6" width="1" height="2" fill="currentColor" />
+          <rect x="6" y="8" width="3" height="1" fill="currentColor" />
+        </svg>
+        <span id="fs-btn-label">FULL SCREEN</span>
+      </button>
+      <button id="btn-not-now" class="text-dismiss-btn" type="button">Not now</button>
+    </div>
+  </div>
+
+  <!-- Stage 1: Landing Hero overlay -->
+  <div id="hero-overlay" class="hero-overlay is-hidden">
+    <div class="hero-header">
+      <p id="hero-eyebrow" class="hero-eyebrow">FOR ABIGAIL</p>
+      <div class="hero-title-wrap">
+        <span id="hero-title-shadow" class="hero-title hero-title-shadow" aria-hidden="true">HAPPY NEW YEAR</span>
+        <h1 id="hero-title" class="hero-title hero-title-grad">HAPPY NEW YEAR</h1>
+      </div>
+    </div>
+
+    <div class="hero-cta-wrap">
+      <button id="btn-start" class="pixel-btn-gold bob-slow" type="button">TAP TO START</button>
+    </div>
+  </div>
+
+  <!-- Accessible transparent DOM hitboxes synced over the 3 memory rockets -->
+  <div id="rocket-hitboxes" class="rocket-hitboxes is-hidden" aria-label="Memory rockets">
+    <button type="button" class="rocket-hitbox" data-rocket-idx="0" aria-label="Launch photo 1 of 3"></button>
+    <button type="button" class="rocket-hitbox" data-rocket-idx="1" aria-label="Launch photo 2 of 3"></button>
+    <button type="button" class="rocket-hitbox" data-rocket-idx="2" aria-label="Launch photo 3 of 3"></button>
+  </div>
+
+  <!-- Stage 2-5: Bottom brick parapet live prompt / primary CTA -->
+  <div id="parapet-hud" class="parapet-hud is-hidden">
+    <p id="parapet-prompt" class="parapet-prompt" aria-live="polite">TAP THE SKY</p>
+    <button id="parapet-action-btn" class="pixel-btn-gold is-hidden" type="button">
+      START COUNTDOWN
+    </button>
+  </div>
+
+  <!-- Stage 2 / 5: Memory Photo Reveal Modal -->
+  <div id="modal-photo" class="overlay-modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="photo-caption">
+    <div class="photo-modal-stack">
+      <div class="photo-frame">
+        <img id="photo-img" src="" alt="" decoding="async" />
+      </div>
+      <div class="pixel-dialog photo-dialog">
+        <div class="photo-dialog-meta">
+          <span id="photo-counter" class="photo-counter">1/3</span>
+        </div>
+        <p id="photo-caption" class="photo-caption"></p>
+        <button id="btn-continue" class="pixel-btn-gold" type="button">CONTINUE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage 4: Final Letter Modal (warm pixel stationery) -->
+  <div id="modal-letter" class="overlay-modal overlay-letter is-hidden" role="dialog" aria-modal="true" aria-labelledby="letter-heading">
+    <div class="letter-modal-stack">
+      <article class="letter-card">
+        <header class="letter-header">
+          <h2 id="letter-heading" class="letter-heading">HAPPY NEW YEAR</h2>
+          <svg class="letter-heart" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="1" y="0" width="2" height="1" fill="#e05c84" />
+            <rect x="6" y="0" width="2" height="1" fill="#e05c84" />
+            <rect x="0" y="1" width="4" height="2" fill="#e05c84" />
+            <rect x="5" y="1" width="4" height="2" fill="#e05c84" />
+            <rect x="1" y="1" width="1" height="1" fill="#ffa3bf" />
+            <rect x="0" y="2" width="9" height="2" fill="#e05c84" />
+            <rect x="1" y="4" width="7" height="1" fill="#e05c84" />
+            <rect x="2" y="5" width="5" height="1" fill="#e05c84" />
+            <rect x="3" y="6" width="3" height="1" fill="#e05c84" />
+            <rect x="4" y="7" width="1" height="1" fill="#e05c84" />
+          </svg>
+        </header>
+
+        <div id="letter-body" class="letter-body"></div>
+        <p id="letter-signature" class="letter-signature"></p>
+      </article>
+
+      <button id="btn-back-sky" class="pixel-btn-dark" type="button">BACK TO THE SKY</button>
+    </div>
+  </div>
+
+  <!-- Ordered scripts (no build step required) -->
+  <script src="js/config.js"></script>
+  <script src="js/pixelFont.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/skyline.js"></script>
+  <script src="js/fireworks.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

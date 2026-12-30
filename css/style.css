@@ -1,0 +1,681 @@
+/* =====================================================================
+   MIDNIGHT CAPSULE — Retro 16-bit Pixel UI Stylesheet
+   Clean crisp pixel borders, zero double-border artifacts,
+   transparent photo modal & exact brick parapet alignment
+   ===================================================================== */
+
+:root {
+  --bg-void: #050512;
+  --panel-dark: #0c0a21;
+  --hud-dark: #0e0b24;
+  --cream-border: #fcf1bb;
+  --eyebrow-lavender: #c2c8eb;
+  --eyebrow-pink: #ff7ba5;
+  --gold-top: #fff5ba;
+  --gold-face-hi: #f8d361;
+  --gold-face-lo: #f2bc41;
+  --gold-bevel-dark: #b87d28;
+  --gold-ink: #120f26;
+
+  /* Final Letter Stationery */
+  --paper-fill: #fff6d9;
+  --paper-border: #e0a957;
+  --paper-shadow: #9b6a2c;
+  --letter-heading: #b83a5e;
+  --letter-body: #2a1d28;
+  --letter-sig: #9c6b43;
+
+  --font-display: "Press Start 2P", "Courier New", monospace;
+  --font-body: "Pixelify Sans", "Press Start 2P", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-void);
+  color: #ffffff;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Full-bleed crisp pixel canvas */
+#scene-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  touch-action: manipulation;
+  cursor: crosshair;
+}
+
+#scene-canvas.is-hover-rocket {
+  cursor: pointer;
+}
+
+.is-hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+#btn-sfx svg.is-hidden,
+#btn-envelope.is-hidden,
+#parapet-hud .is-hidden {
+  display: none !important;
+}
+
+.rocket-hitboxes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 22;
+}
+
+.rocket-hitbox {
+  position: fixed;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -100%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rocket-hitbox:focus-visible {
+  outline: 2px dashed var(--cream-border);
+  outline-offset: 2px;
+}
+
+/* =====================================================================
+   CORNER HUD ICON BUTTONS — Clean crisp pixel squares
+   ===================================================================== */
+.corner-hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  transition: opacity 0.4s ease;
+}
+
+.corner-top-left {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  pointer-events: auto;
+}
+
+.corner-top-right {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.pixel-icon-btn {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--hud-dark);
+  color: var(--cream-border);
+  border: 2px solid var(--cream-border);
+  box-shadow:
+    0 0 0 2px #070515,
+    0 4px 0 0 rgba(5, 5, 18, 0.78);
+  cursor: pointer;
+  transition: opacity 0.22s ease, transform 0.08s ease, background-color 0.16s ease;
+}
+
+.pixel-icon-btn svg {
+  width: 21px;
+  height: 21px;
+  display: block;
+}
+
+.pixel-icon-btn:hover {
+  background-color: #1c1742;
+}
+
+.pixel-icon-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 0 0 2px #070515,
+    0 2px 0 0 rgba(5, 5, 18, 0.78);
+}
+
+.pixel-icon-btn.is-muted {
+  opacity: 0.42;
+}
+
+.corner-hud.letter-open #btn-sfx,
+.corner-hud.letter-open #btn-envelope {
+  opacity: 0.38;
+}
+
+/* =====================================================================
+   RETRO 3D-BEVELED GOLD & DARK PIXEL BUTTONS
+   ===================================================================== */
+.pixel-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 22px;
+  font-family: var(--font-display);
+  font-size: clamp(9px, 1.8vw, 12px);
+  line-height: 1.25;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  background: linear-gradient(180deg, var(--gold-face-hi) 0%, var(--gold-face-lo) 100%);
+  border: 2px solid #09071a;
+  box-shadow:
+    inset 0 3px 0 0 var(--gold-top),
+    inset 0 -4px 0 0 var(--gold-bevel-dark),
+    inset 3px 0 0 0 var(--gold-top),
+    inset -3px 0 0 0 var(--gold-bevel-dark),
+    0 4px 0 0 rgba(5, 5, 18, 0.78);
+  cursor: pointer;
+  transition: transform 0.08s ease, filter 0.14s ease;
+}
+
+.pixel-btn-gold:hover {
+  filter: brightness(1.07);
+}
+
+.pixel-btn-gold:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 0 0 var(--gold-bevel-dark),
+    inset 0 -2px 0 0 var(--gold-top),
+    0 1px 0 0 rgba(5, 5, 18, 0.78);
+}
+
+.pixel-btn-gold .btn-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.pixel-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  font-family: var(--font-display);
+  font-size: clamp(9px, 1.9vw, 11px);
+  line-height: 1.25;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cream-border);
+  background-color: var(--panel-dark);
+  border: 2px solid var(--cream-border);
+  box-shadow:
+    0 0 0 2px #070515,
+    0 5px 0 0 rgba(5, 5, 18, 0.78);
+  cursor: pointer;
+  transition: transform 0.08s ease, background-color 0.16s ease;
+}
+
+.pixel-btn-dark:hover {
+  background-color: #1c1840;
+}
+
+.pixel-btn-dark:active {
+  transform: translateY(2px);
+}
+
+/* =====================================================================
+   RETRO RPG DIALOGUE BOX & MODAL BACKDROPS
+   ===================================================================== */
+.pixel-dialog {
+  position: relative;
+  background-color: rgba(12, 10, 33, 0.96);
+  border: 2px solid var(--cream-border);
+  box-shadow:
+    0 0 0 3px #070515,
+    0 14px 36px rgba(0, 0, 0, 0.65);
+  padding: 22px 22px;
+  text-align: center;
+}
+
+.overlay-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 58px 18px 24px;
+  background: rgba(5, 5, 18, 0.56);
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+/* Photo modal has NO dark backdrop so fireworks & starry sky shine brightly! */
+#modal-photo {
+  background: transparent;
+  pointer-events: none;
+  align-items: flex-start;
+  padding-top: max(42px, 6.5dvh);
+  padding-bottom: max(14vh, 96px);
+}
+
+#modal-photo .photo-modal-stack {
+  pointer-events: auto;
+}
+
+/* Letter modal uses gentle subtle dim so fireworks stay vivid behind the card */
+.overlay-letter {
+  background: rgba(5, 5, 18, 0.34);
+}
+
+/* =====================================================================
+   STAGE 0 — FULLSCREEN RECOMMENDATION MODAL
+   ===================================================================== */
+.fs-dialog {
+  width: min(100%, 420px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: modalPop 0.26s steps(6, end);
+}
+
+.dialog-eyebrow {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--eyebrow-pink);
+  text-transform: uppercase;
+}
+
+.dialog-heading-gold {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(13px, 2.8vw, 15px);
+  line-height: 1.5;
+  color: var(--gold-face-hi);
+  text-shadow: 0 3px 0 #1a1230;
+  text-transform: uppercase;
+}
+
+.dialog-body {
+  margin: 0 0 6px;
+  font-family: var(--font-body);
+  font-size: clamp(16px, 3vw, 18px);
+  line-height: 1.45;
+  color: #f4f2fa;
+  max-width: 34ch;
+}
+
+.text-dismiss-btn {
+  margin-top: 2px;
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+  color: #b8bee0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(184, 190, 224, 0.45);
+  transition: color 0.16s ease;
+}
+
+.text-dismiss-btn:hover {
+  color: #ffffff;
+}
+
+/* =====================================================================
+   STAGE 1 — LANDING HERO OVERLAY
+   ===================================================================== */
+.hero-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  pointer-events: none;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.hero-header {
+  margin-top: clamp(36px, 8.5vh, 84px);
+  padding: 0 18px;
+  text-align: center;
+}
+
+.hero-eyebrow {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(9px, 1.8vw, 12px);
+  letter-spacing: 0.24em;
+  color: var(--eyebrow-lavender);
+  text-shadow: 0 2px 0 rgba(5, 5, 18, 0.92);
+  text-transform: uppercase;
+}
+
+.hero-title-wrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.hero-title {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 4.3vw, 44px);
+  line-height: 1.28;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero-title-shadow {
+  position: relative;
+  z-index: 0;
+  color: #09061b;
+  transform: translate(0, 5px);
+  -webkit-text-stroke: 2px #09061b;
+  pointer-events: none;
+}
+
+.hero-title-grad {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    #fff8d6 0%,
+    #fff8d6 22%,
+    #ffd452 22%,
+    #ffd452 50%,
+    #f59b38 50%,
+    #f59b38 76%,
+    #e86f8c 76%,
+    #e86f8c 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Position TAP TO START cleanly below the Clock Tower dial */
+.hero-cta-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(40px, 12vh, 118px);
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+@keyframes bobSlow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.bob-slow {
+  animation: bobSlow 2.1s ease-in-out infinite;
+}
+
+/* =====================================================================
+   STAGE 2-5 — BOTTOM BRICK PARAPET HUD (dead-center on parapet wall)
+   ===================================================================== */
+.parapet-hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--parapet-px, max(12.5dvh, 72px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 16px max(4px, env(safe-area-inset-bottom));
+  pointer-events: none;
+  z-index: 25;
+  transition: opacity 0.4s ease;
+}
+
+.parapet-prompt {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(9px, 1.8vw, 12px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream-border);
+  text-shadow: 0 2px 0 #050512, 0 -1px 0 #050512;
+  text-align: center;
+}
+
+#parapet-action-btn {
+  pointer-events: auto;
+  padding: 9px 18px;
+}
+
+/* =====================================================================
+   MEMORY PHOTO REVEAL MODAL (crisp border, no dark backdrop!)
+   ===================================================================== */
+.photo-modal-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 360px);
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.photo-frame {
+  width: min(100%, 230px);
+  aspect-ratio: 3 / 4;
+  max-height: 45dvh;
+  background-color: #0e0b24;
+  border: 2px solid var(--cream-border);
+  box-shadow:
+    0 0 0 2px #070515,
+    0 12px 30px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.photo-dialog {
+  width: 100%;
+  padding: 14px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.photo-dialog-meta {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.photo-counter {
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--eyebrow-lavender);
+}
+
+.photo-caption {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(16px, 2.7vw, 18px);
+  line-height: 1.38;
+  color: #f8f5ff;
+  max-width: 32ch;
+}
+
+.photo-dialog .pixel-btn-gold {
+  padding: 10px 20px;
+  font-size: 10px;
+}
+
+/* =====================================================================
+   FINAL LETTER MODAL — WARM PARCHMENT PIXEL STATIONERY
+   ===================================================================== */
+.letter-modal-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: min(100%, 490px);
+  max-height: calc(100dvh - 104px);
+  animation: modalPop 0.28s steps(6, end);
+}
+
+.letter-card {
+  width: 100%;
+  background-color: var(--paper-fill);
+  color: var(--letter-body);
+  border: 4px solid var(--paper-border);
+  box-shadow:
+    inset 0 0 0 2px #fffdf2,
+    0 0 0 3px var(--hud-dark),
+    0 8px 0 0 var(--paper-shadow),
+    0 18px 40px rgba(0, 0, 0, 0.58);
+  padding: clamp(22px, 4.5vw, 32px) clamp(22px, 5vw, 34px);
+  overflow-y: auto;
+  max-height: calc(100dvh - 180px);
+}
+
+.letter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.letter-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(12px, 2.6vw, 15px);
+  line-height: 1.4;
+  color: var(--letter-heading);
+  text-transform: uppercase;
+}
+
+.letter-heart {
+  width: 24px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.letter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  font-family: var(--font-body);
+  font-size: clamp(17px, 3vw, 20px);
+  line-height: 1.5;
+  color: var(--letter-body);
+  user-select: text;
+}
+
+.letter-body p {
+  margin: 0;
+}
+
+.letter-signature {
+  margin: 22px 0 0;
+  text-align: right;
+  font-family: var(--font-body);
+  font-size: clamp(17px, 3vw, 20px);
+  font-weight: 600;
+  color: var(--letter-sig);
+}
+
+@keyframes modalPop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =====================================================================
+   MOBILE RESPONSIVE TUNING (portrait 390x844 etc.)
+   ===================================================================== */
+@media (max-width: 640px) {
+  .hero-header {
+    margin-top: clamp(92px, 14vh, 132px);
+  }
+
+  .hero-title {
+    white-space: normal;
+    max-width: 6.2ch;
+    font-size: clamp(28px, 8.8vw, 38px);
+    line-height: 1.32;
+  }
+
+  .hero-title-shadow {
+    transform: translate(0, 4px);
+  }
+
+  .hero-cta-wrap {
+    bottom: clamp(38px, 11vh, 96px);
+  }
+
+  #modal-photo {
+    padding-top: max(68px, 10dvh);
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .photo-frame {
+    width: min(100%, 215px);
+    max-height: 40dvh;
+  }
+
+  .overlay-modal {
+    padding: 64px 14px 20px;
+  }
+
+  .letter-card {
+    padding: 20px 20px;
+  }
+}
